@@ -1,0 +1,17 @@
+server:
+  port: 8881
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: r1
+              uri: lb://CLIENT-SERVICE
+              predicates:
+                - Path=/clients/**
+            - id: r2
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/products/**
